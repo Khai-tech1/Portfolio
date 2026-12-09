@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c" id="theme-color-meta">
+  <meta name="description" content="Khairul Hakim — Software Engineering portfolio featuring an AI video detection forensic platform, MySebenarnya Laravel system, MyPetakom campus QR & merit portal, a Flutter campus app, and web prototypes.">
+  <title>Khairul Hakim — Software Engineer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/utilities.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (() => {
+      document.documentElement.classList.add('js-ready');
+      try {
+        const saved = localStorage.getItem('kh-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          const meta = document.getElementById('theme-color-meta');
+          if (meta) meta.content = saved === 'light' ? '#f6f6f1' : '#0b0d0c';
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script src="assets/sculpture.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Khairul Hakim, home">
+        <img src="assets/mark.svg" alt="" width="30" height="30">
+        <span class="brand-text">Khairul Hakim<span class="brand-dot">.</span></span>
+        <span class="brand-tag mono">SE</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#work" data-nav-link>Work</a>
+        <a href="#capabilities" data-nav-link>Engineering</a>
+        <a href="#about" data-nav-link>Profile</a>
+        <a href="#toolkit" data-nav-link>Toolkit</a>
+        <a href="#contact" data-nav-link>Summary</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="local-time mono" title="Current local time in Malaysia">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="time-place">MY</span>
+          <span class="time-divider">/</span>
+          <time id="clock" aria-label="Malaysia local time">MYT</time>
+        </span>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6"/>
+            <path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15.6 12.8A6.5 6.5 0 0 1 7.2 4.4a6.6 6.6 0 1 0 8.4 8.4Z"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3.5 6h13M3.5 10h13M3.5 14h13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow-pill mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Software Engineering · UMPSA · Malaysia</span>
+        </div>
+
+        <h1 id="hero-title">
+          <span class="hero-name">Khairul Hakim<span>.</span></span>
+          <span class="hero-role">Full-stack systems, mobile apps &amp; applied computer vision.</span>
+        </h1>
+
+        <p class="intro">
+          Final-year Software Engineering undergraduate building practical software across web and mobile—from Vision Transformer synthetic-video forensics and multi-portal Laravel agency workflows to cross-platform campus systems in Flutter.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">
+            <span>Explore Selected Work</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#video-case">
+            <span>Flagship Case Study</span>
+          </a>
+        </div>
+
+        <dl class="hero-metrics">
+          <div>
+            <dt class="mono">Capstone Research</dt>
+            <dd><strong>3,488</strong><span>Video frames benchmarked</span></dd>
+          </div>
+          <div>
+            <dt class="mono">Core Stack</dt>
+            <dd><strong>Full-Stack</strong><span>Laravel · Flutter · Python</span></dd>
+          </div>
+          <div>
+            <dt class="mono">Academic Base</dt>
+            <dd><strong>UMPSA</strong><span>B.Comp.Sc. Software Eng.</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="study" aria-labelledby="study-name">
+        <div class="study-top">
+          <div class="study-title-group">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="study-name" class="mono">Interactive Lab <b>/</b> <span id="mode-label">ViT Patch Analysis</span></span>
+          </div>
+          <div class="mode-switch mono" role="group" aria-label="Interactive canvas mode">
+            <button type="button" data-canvas-mode="vision" aria-pressed="true">ViT Scan</button>
+            <button type="button" data-canvas-mode="mesh" aria-pressed="false">3D Mesh</button>
+          </div>
+        </div>
+
+        <div class="plot">
+          <i class="cross tl" aria-hidden="true"></i>
+          <i class="cross tr" aria-hidden="true"></i>
+          <i class="cross bl" aria-hidden="true"></i>
+          <i class="cross br" aria-hidden="true"></i>
+          <canvas id="sculpture" tabindex="0" aria-label="Interactive engineering canvas. Move pointer or drag to inspect Vision Transformer attention patches or rotate the 3D spatial mesh.">Interactive Vision Transformer attention scanner and 3D spatial sculpture.</canvas>
+          <div class="plot-hud mono" id="plot-hud" aria-hidden="true">
+            <span id="hud-left">MODEL: ViT-B/16</span>
+            <span id="hud-right">PATCH [08, 08] · ATTN 0.94</span>
+          </div>
+        </div>
+
+        <figcaption class="study-foot">
+          <span class="mono study-hint" id="study-hint">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v3M10 13.5v3M3.5 10h3M13.5 10h3"/></svg>
+            <span>Hover patches to inspect attention</span>
+          </span>
+          <button id="motion" class="mono motion-btn" type="button" aria-label="Pause animation">
+            <i aria-hidden="true"></i>
+            <span>Pause</span>
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" class="work section-rule" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">Selected Engineering Work</p>
+            <h2 id="work-title">Built with clear architecture<span>.</span></h2>
+          </div>
+          <div class="filters mono" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true">All <span>05</span></button>
+            <button type="button" data-filter="web" aria-pressed="false">Web &amp; AI <span>04</span></button>
+            <button type="button" data-filter="mobile" aria-pressed="false">Mobile <span>01</span></button>
+          </div>
+        </div>
+
+        <p id="filter-status" class="sr-only" role="status"></p>
+
+        <div class="projects" id="projects-grid">
+          <!-- PROJECT 01: FLAGSHIP -->
+          <article class="project project-featured" data-category="web" data-reveal>
+            <a class="poster detection" href="#video-case" aria-label="Open AI video detection technical case study">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">01 / FORENSIC VISION PLATFORM</span>
+                <span class="status-chip chip-alert mono">ViT INFERENCE · READY</span>
+              </div>
+
+              <div class="forensic-stage" aria-hidden="true">
+                <div class="forensic-viewport">
+                  <img class="iris" src="assets/iris.png" alt="" width="480" height="480">
+                  <div class="vit-grid"></div>
+                  <span class="focus-box"></span>
+                  <span class="scan-beam"></span>
+                  <div class="viewport-tag mono">FRAME #0142 · 224×224</div>
+                </div>
+
+                <div class="forensic-sidebar mono">
+                  <div class="metric-box">
+                    <small>SELECTED ARCHITECTURE</small>
+                    <strong>Vision Transformer</strong>
+                    <span class="sub">Fine-tuned Python service</span>
+                  </div>
+                  <div class="metric-bars">
+                    <div><span>ViT (Selected)</span><i style="--w:92%"></i></div>
+                    <div><span>EfficientNet</span><i style="--w:78%"></i></div>
+                    <div><span>ResNet50</span><i style="--w:71%"></i></div>
+                  </div>
+                  <div class="metric-footer">
+                    <span>DATASET: 3,488 FRAMES</span>
+                    <span class="pdf-pill">PDF REPORT</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>LARAVEL · PYTHON · SUPABASE</span>
+                <span>MCMC WORKFLOW</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">01</span>
+                <span class="meta-sep">/</span>
+                <span>Final Year Project · May 2026</span>
+              </div>
+
+              <h3><a href="#video-case">AI Video Detection &amp; Reporting Platform</a></h3>
+
+              <p class="project-summary">
+                A browser-based forensic investigation tool designed for Malaysian Communications and Multimedia Commission (MCMC) workflows—turning suspected synthetic videos into documented findings with classification confidence and exportable PDF reports.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Benchmarked <strong>ResNet50</strong>, <strong>EfficientNet</strong>, and <strong>Vision Transformer (ViT)</strong> across 1,600 real and 1,888 AI-generated video frames.</li>
+                <li>Integrated a <strong>Laravel</strong> web application with a server-side <strong>Python ViT</strong> inference pipeline and <strong>Supabase</strong> case audit records.</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Laravel</span>
+                  <span>Python</span>
+                  <span>Vision Transformer</span>
+                  <span>Supabase</span>
+                  <span>PDF Export</span>
+                </div>
+                <a class="case-link" href="#video-case">
+                  <span>Read case study</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: MYSEBENARNYA -->
+          <article class="project project-featured" data-category="web" data-reveal>
+            <a class="poster sebenarnya" href="#sebenarnya-case" aria-label="Open MySebenarnya multi-portal inquiry management case study">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">02 / MULTI-PORTAL INQUIRY SYSTEM</span>
+                <span class="status-chip chip-teal mono">3 AUTH GUARDS · MVC</span>
+              </div>
+
+              <div class="sebenarnya-stage" aria-hidden="true">
+                <div class="seb-main-panel">
+                  <div class="seb-guard-pills mono">
+                    <span>Public User</span>
+                    <span class="is-mcmc">MCMC Admin</span>
+                    <span class="is-agency">Agency Portal</span>
+                  </div>
+                  <div class="seb-case-box">
+                    <div class="seb-case-top mono">
+                      <span>ASSIGNMENT #INQ-204</span>
+                      <span class="seb-badge">JURISDICTION REVIEW</span>
+                    </div>
+                    <strong>Agency Assignment &amp; Verification</strong>
+                    <div class="seb-flow mono">
+                      <span class="st-done">Pending</span>
+                      <i>→</i>
+                      <span class="st-active">In Progress</span>
+                      <i>→</i>
+                      <span>Completed</span>
+                    </div>
+                  </div>
+                  <div class="seb-actions-row mono">
+                    <span class="act-accept">✓ Accept Jurisdiction</span>
+                    <span class="act-reject">↺ Suggest Reassignment</span>
+                  </div>
+                </div>
+
+                <div class="seb-side-panel mono">
+                  <small>REPORTING &amp; ANALYTICS</small>
+                  <strong>12 Agencies</strong>
+                  <div class="seb-mini-chart">
+                    <i style="--h:42%"></i>
+                    <i style="--h:68%"></i>
+                    <i style="--h:54%"></i>
+                    <i style="--h:88%"></i>
+                    <i style="--h:76%"></i>
+                    <i style="--h:95%"></i>
+                  </div>
+                  <div class="seb-exports">
+                    <span>EXCEL</span>
+                    <span>DOMPDF</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>LARAVEL 12 · MYSQL · CHART.JS</span>
+                <span>MODULES 1–4</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">02</span>
+                <span class="meta-sep">/</span>
+                <span>Full-Stack Web Application · Laravel 12</span>
+              </div>
+
+              <h3><a href="#sebenarnya-case">MySebenarnya — Inquiry &amp; Agency Workflow Platform</a></h3>
+
+              <p class="project-summary">
+                A multi-portal inquiry management and agency jurisdiction platform connecting public citizens, MCMC administrators, and partner agencies from initial submission through progress tracking and executive reporting.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Engineered segregated multi-guard authentication (<strong>Public</strong>, <strong>MCMC Staff</strong>, and <strong>Agency</strong> portals) with signed email verification and audit-logged status transitions.</li>
+                <li>Built agency <strong>jurisdiction review</strong> workflows (accept, reject with alternative agency recommendations, bulk actions) alongside AJAX <strong>Chart.js</strong> analytics and <strong>Excel / DomPDF</strong> report exports.</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Laravel 12</span>
+                  <span>PHP 8.2</span>
+                  <span>MySQL</span>
+                  <span>Tailwind &amp; Vite</span>
+                  <span>DomPDF &amp; Excel</span>
+                </div>
+                <a class="case-link" href="#sebenarnya-case">
+                  <span>Read case study</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: MYPETAKOM -->
+          <article class="project project-featured" data-category="web" data-reveal>
+            <a class="poster petakom" href="#petakom-case" aria-label="Open MyPetakom society and QR merit platform case study">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">03 / SOCIETY, QR &amp; MERIT PORTAL</span>
+                <span class="status-chip chip-indigo mono">QR + GPS CHECK-IN</span>
+              </div>
+
+              <div class="petakom-stage" aria-hidden="true">
+                <div class="pet-main-panel">
+                  <div class="pet-roles mono">
+                    <span class="r-student">Student</span>
+                    <span class="r-coord">Coordinator</span>
+                    <span class="r-advisor">Event Advisor</span>
+                  </div>
+                  <div class="pet-event-box">
+                    <small class="mono">PETAKOM · UMPSA COMPUTING SOCIETY</small>
+                    <strong>Event Committee &amp; Merit Registry</strong>
+                    <div class="pet-merit-tiers mono">
+                      <span>INTL · 100 PTS</span>
+                      <span>NATL · 80 PTS</span>
+                      <span>UMPSA · 30 PTS</span>
+                    </div>
+                  </div>
+                  <div class="pet-status-strip mono">
+                    <span class="pet-ok">✓ Matric Card Verified</span>
+                    <span>Chart.js Analytics</span>
+                  </div>
+                </div>
+
+                <div class="pet-qr-panel mono">
+                  <small>LIVE ATTENDANCE</small>
+                  <div class="pet-qr-graphic">
+                    <i></i>
+                  </div>
+                  <div class="pet-qr-meta">
+                    <strong>SLOT #101</strong>
+                    <span>GPS + Camera Scan</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>PHP · MYSQL (PDO) · HTML5-QRCODE</span>
+                <span>3 PORTALS</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">03</span>
+                <span class="meta-sep">/</span>
+                <span>Full-Stack Campus Platform · PHP &amp; MySQL</span>
+              </div>
+
+              <h3><a href="#petakom-case">MyPetakom — Society, QR Attendance &amp; Merit Portal</a></h3>
+
+              <p class="project-summary">
+                A three-portal management system for UMPSA’s Computing Society (PETAKOM) that streamlines student membership verification, QR-code and GPS event check-ins, committee rosters, and co-curricular merit point claims.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Built role-tailored portals for <strong>Students</strong>, <strong>Coordinators</strong>, and <strong>Event Advisors</strong> with server-side <strong>PHPQRCode</strong> slot generation and browser <strong>HTML5-QRCode</strong> + geolocation attendance verification.</li>
+                <li>Implemented draft-and-submit <strong>merit claim</strong> workflows calculating points across 5 event levels and 3 committee tiers, backed by <strong>PDO / MySQL</strong> transactions and <strong>Chart.js</strong> dashboards.</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>PHP 8</span>
+                  <span>MySQL (PDO)</span>
+                  <span>QR &amp; Geolocation</span>
+                  <span>Chart.js</span>
+                  <span>Multi-Role RBAC</span>
+                </div>
+                <a class="case-link" href="#petakom-case">
+                  <span>Read case study</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: SAMS MOBILE -->
+          <article class="project" data-category="mobile" data-reveal>
+            <a class="poster academic" href="#academic-case" aria-label="Open Student Academic Management System case study">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">04 / MULTI-ROLE MOBILE</span>
+                <span class="status-chip mono">3 ROLES · RBAC</span>
+              </div>
+
+              <div class="device-stage" aria-hidden="true">
+                <div class="phone-frame">
+                  <div class="phone-notch"></div>
+                  <div class="phone-header">
+                    <div>
+                      <small class="mono">SAMS PORTAL</small>
+                      <strong>My Campus<span>.</span></strong>
+                    </div>
+                    <span class="role-badge mono">STUDENT</span>
+                  </div>
+                  <div class="phone-card-primary">
+                    <div class="mono">TIMETABLE &amp; CHECK-IN</div>
+                    <b>Software Architecture</b>
+                    <span>09:00 AM · Lab B-04 · Verified</span>
+                  </div>
+                  <div class="phone-list">
+                    <div class="phone-row">
+                      <span><i class="dot-emerald"></i>Attendance Session</span>
+                      <b class="mono">ACTIVE</b>
+                    </div>
+                    <div class="phone-row">
+                      <span><i class="dot-amber"></i>Subject Registration</span>
+                      <b class="mono">5 COURSES</b>
+                    </div>
+                    <div class="phone-row">
+                      <span><i class="dot-violet"></i>Treasury &amp; Fee Ledger</span>
+                      <b class="mono">CLEARED</b>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="floating-role-pills mono">
+                  <span class="active">Student</span>
+                  <span>Lecturer</span>
+                  <span>Treasury Staff</span>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>FLUTTER · DART · SUPABASE</span>
+                <span>CAMPUS OPS</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">04</span>
+                <span class="meta-sep">/</span>
+                <span>Cross-Platform Mobile Application</span>
+              </div>
+
+              <h3><a href="#academic-case">Student Academic Management System</a></h3>
+
+              <p class="project-summary">
+                A unified Flutter mobile application bringing subject registration, class timetables, attendance check-in, and tuition fee records into role-specific dashboards for students, lecturers, and treasury staff.
+              </p>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Flutter</span>
+                  <span>Dart</span>
+                  <span>Supabase</span>
+                  <span>Role-Based Views</span>
+                </div>
+                <a class="case-link" href="#academic-case">
+                  <span>Inspect architecture</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 05: E-JANJI TEMU -->
+          <article class="project" data-category="web" data-reveal>
+            <a class="poster appointment" href="#booking-case" aria-label="Open e-Janji Temu project details">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">05 / SERVICE BOOKING UI</span>
+                <span class="status-chip mono">BAHASA MELAYU</span>
+              </div>
+
+              <div class="browser-stage" aria-hidden="true">
+                <div class="browser-card">
+                  <div class="browser-top">
+                    <span class="browser-dots"><i></i><i></i><i></i></span>
+                    <span class="mono">e-janjitemu / tempahan</span>
+                  </div>
+                  <div class="booking-body">
+                    <div class="booking-steps mono">
+                      <span class="done">1. Ukuran</span>
+                      <span class="current">2. Fitting</span>
+                      <span>3. Koleksi</span>
+                    </div>
+                    <div class="booking-main">
+                      <div>
+                        <small class="mono">KEDAI JAHIT · SLOT DISAHKAN</small>
+                        <strong>Sesi Fitting Pakaian</strong>
+                      </div>
+                      <span class="slot-pill mono">10:00 PG</span>
+                    </div>
+                    <div class="booking-meta mono">
+                      <div><small>PERKHIDMATAN</small><span>Ukuran &amp; Fitting</span></div>
+                      <div><small>STATUS</small><span class="text-ok">Dijadualkan</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>HTML5 · CSS3 · UI FLOW</span>
+                <span>PROTOTYPE</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">05</span>
+                <span class="meta-sep">/</span>
+                <span>Localized Web Prototype</span>
+              </div>
+
+              <h3><a href="#booking-case">e-Janji Temu — Tailoring Booking Flow</a></h3>
+
+              <p class="project-summary">
+                A Malay-language service scheduling prototype designed for a tailoring shop, guiding customers seamlessly across account sign-in, body measurements, garment fittings, collection scheduling, and booking edits.
+              </p>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>Multi-Page Flow</span>
+                  <span>Localization</span>
+                </div>
+                <a class="case-link" href="#booking-case">
+                  <span>Explore user flow</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING CAPABILITIES -->
+    <section id="capabilities" class="capabilities section-rule" aria-labelledby="capabilities-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">Engineering Disciplines</p>
+            <h2 id="capabilities-title">How I structure software<span>.</span></h2>
+          </div>
+          <p class="section-sub">
+            Connecting user-facing clarity with structured backend logic, relational persistence, and applied ML inference.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card" data-reveal>
+            <div class="pillar-head">
+              <span class="pillar-num mono">01</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
+              </div>
+            </div>
+            <h3>Full-Stack Web Platforms</h3>
+            <p>
+              Designing authenticated browser workflows with Laravel, semantic HTML/CSS, Tailwind CSS, and JavaScript—backed by Supabase records and structured document generation.
+            </p>
+            <ul class="pillar-list mono">
+              <li>Authenticated multi-step workflows</li>
+              <li>Relational records &amp; audit history</li>
+              <li>Automated PDF report generation</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card" data-reveal>
+            <div class="pillar-head">
+              <span class="pillar-num mono">02</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4M11 18.5h2"/></svg>
+              </div>
+            </div>
+            <h3>Cross-Platform Mobile</h3>
+            <p>
+              Building cohesive Flutter and Dart applications where multiple organizational roles—students, academic lecturers, and treasury staff—operate from one codebase.
+            </p>
+            <ul class="pillar-list mono">
+              <li>Role-specific mobile dashboards</li>
+              <li>Real-time Supabase synchronization</li>
+              <li>Clean state &amp; form validation flows</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card" data-reveal>
+            <div class="pillar-head">
+              <span class="pillar-num mono">03</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M3 12c2.5-5 6-7.5 9-7.5s6.5 2.5 9 7.5c-2.5 5-6 7.5-9 7.5S5.5 17 3 12Z"/></svg>
+              </div>
+            </div>
+            <h3>Applied Computer Vision</h3>
+            <p>
+              Evaluating deep learning architectures empirically—comparing ResNet50, EfficientNet, and Vision Transformers in Python—and serving model predictions inside practical tools.
+            </p>
+            <ul class="pillar-list mono">
+              <li>Frame-level synthetic media analysis</li>
+              <li>Empirical architecture benchmarking</li>
+              <li>Python inference service integration</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE & TOOLKIT -->
+    <div class="profile section-rule">
+      <div class="shell profile-grid">
+        <section id="about" aria-labelledby="about-title" data-reveal>
+          <p class="eyebrow mono">Background &amp; Education</p>
+          <h2 id="about-title">Khairul Hakim<span>.</span></h2>
+          <p class="profile-lead">
+            My full name is <strong>Muhamad Khairul Hakim bin Khairudin</strong>. I specialize in Software Engineering under the Computer Science programme at <strong>Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</strong>.
+          </p>
+          <p>
+            I focus on turning complex technical requirements into dependable software interfaces. For my final year project, I bridged deep-learning research and web engineering by integrating a fine-tuned Vision Transformer model into an investigation application where reviewers inspect confidence scores and generate formal PDF reports.
+          </p>
+
+          <div class="education-card">
+            <div class="edu-top">
+              <span class="mono edu-badge">ACADEMIC MILESTONE</span>
+              <span class="mono edu-date">2026</span>
+            </div>
+            <h3>Bachelor of Computer Science (Software Engineering)</h3>
+            <p class="edu-school">Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</p>
+            <p class="edu-detail">
+              Capstone Thesis: <em>AI Video Detection</em> — Comparative study of ResNet50, EfficientNet, and Vision Transformer across 3,488 frames with full-stack Laravel &amp; Python deployment.
+            </p>
+          </div>
+        </section>
+
+        <section id="toolkit" aria-labelledby="toolkit-title" data-reveal>
+          <p class="eyebrow mono">Technical Stack</p>
+          <h2 id="toolkit-title">Toolkit &amp; technologies<span>.</span></h2>
+          <p class="toolkit-intro">
+            Core languages, frameworks, and data tools used across my web, mobile, and computer vision projects.
+          </p>
+
+          <div class="toolkit-cards">
+            <div class="tool-group">
+              <div class="tool-group-head">
+                <h3>Web Engineering</h3>
+                <span class="mono">FRONTEND &amp; FULL-STACK</span>
+              </div>
+              <div class="tool-chips">
+                <span>Laravel 12</span>
+                <span>PHP 8.2</span>
+                <span>JavaScript</span>
+                <span>Tailwind CSS</span>
+                <span>Bootstrap 5</span>
+                <span>Vite</span>
+                <span>HTML5 &amp; CSS3</span>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <div class="tool-group-head">
+                <h3>Mobile Development</h3>
+                <span class="mono">CROSS-PLATFORM</span>
+              </div>
+              <div class="tool-chips">
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>Multi-Role UI</span>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <div class="tool-group-head">
+                <h3>AI, Data &amp; Reporting</h3>
+                <span class="mono">INFERENCE &amp; PERSISTENCE</span>
+              </div>
+              <div class="tool-chips">
+                <span>Python</span>
+                <span>Vision Transformer (ViT)</span>
+                <span>MySQL &amp; Eloquent</span>
+                <span>Supabase</span>
+                <span>Chart.js · DomPDF · Excel</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SUMMARY / COLLABORATION CTA -->
+    <section id="contact" class="contact-band section-rule" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="contact-card" data-reveal>
+          <div class="contact-copy">
+            <p class="eyebrow mono">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Software Engineering Portfolio · Malaysia (UTC+8)</span>
+            </p>
+            <h2 id="contact-title">Ready to build reliable software<span>.</span></h2>
+            <p>
+              Focused on full-stack web engineering, cross-platform Flutter applications, and applied AI integration. Review the full technical case studies above or save a clean print-formatted portfolio summary.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="#video-case">
+              <span>Review Flagship FYP</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4"/></svg>
+            </a>
+            <button id="print-summary" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 5.5V2.5h7v3M4.5 12H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1.5m-7-2h7v3.5h-7V10Z"/></svg>
+              <span>Print / Save PDF Dossier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY SHEETS (Progressive enhancement: work via #hash or modal dialog) -->
+    <section class="case-sheet" id="video-case" aria-labelledby="video-title" data-case-index="0">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 01 · Final Year Project · May 2026</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="video-title">AI Video Detection<span>.</span></h2>
+        <p class="case-lead">How can an investigator turn a suspicious video into a documented forensic finding?</p>
+
+        <dl class="case-specs mono">
+          <div><dt>Target Context</dt><dd>MCMC Investigators</dd></div>
+          <div><dt>Dataset Scale</dt><dd>1,600 Real · 1,888 Synthetic</dd></div>
+          <div><dt>Selected Model</dt><dd>Vision Transformer (ViT)</dd></div>
+          <div><dt>Core Stack</dt><dd>Laravel · Python · Supabase</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="System workflow pipeline">
+          <div class="pipe-step"><span class="mono">01</span><strong>Video Upload</strong><small>Authenticated Laravel portal</small></div>
+          <div class="pipe-step"><span class="mono">02</span><strong>ViT Inference</strong><small>Python frame classification</small></div>
+          <div class="pipe-step"><span class="mono">03</span><strong>Audit Storage</strong><small>Supabase user &amp; case logs</small></div>
+          <div class="pipe-step"><span class="mono">04</span><strong>PDF Finding</strong><small>Confidence score &amp; export</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>From upload to documented report</h3>
+            <p>The platform was designed around Malaysian Communications and Multimedia Commission (MCMC) investigation workflows. An authenticated investigator uploads a suspected video, inspects its classification outcome and confidence score, and exports a structured PDF investigation report.</p>
+          </div>
+          <div>
+            <h3>Empirical model selection</h3>
+            <p>The research study benchmarked three deep learning architectures—ResNet50, EfficientNet, and a Vision Transformer (ViT)—across a dataset of 1,600 real and 1,888 AI-generated video frames (3,488 frames in total). The fine-tuned Vision Transformer powers the server-side Python inference service.</p>
+          </div>
+          <div>
+            <h3>Full-stack web orchestration</h3>
+            <p>Laravel orchestrates the browser investigation workflow and report generation, while Supabase handles user authentication and persistent analysis records so investigators can revisit and audit previous cases.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#booking-case" data-case-target="booking-case">← Previous: e-Janji Temu</a>
+          <a class="case-switch" href="#sebenarnya-case" data-case-target="sebenarnya-case">Next: MySebenarnya →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="sebenarnya-case" aria-labelledby="sebenarnya-title" data-case-index="1">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 02 · Full-Stack Laravel Platform</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="sebenarnya-title">MySebenarnya<span>.</span></h2>
+        <p class="case-lead">A multi-portal inquiry submission, agency jurisdiction review, and executive analytics system built with Laravel 12.</p>
+
+        <dl class="case-specs mono">
+          <div><dt>Portals &amp; Guards</dt><dd>Public · MCMC · Agency</dd></div>
+          <div><dt>Modules Covered</dt><dd>Auth, Triage, Jurisdiction, Tracking</dd></div>
+          <div><dt>Analytics &amp; Export</dt><dd>Chart.js · DomPDF · Excel</dd></div>
+          <div><dt>Core Stack</dt><dd>Laravel 12 · PHP 8.2 · MySQL</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="MySebenarnya multi-module workflow">
+          <div class="pipe-step"><span class="mono">MOD 1–2</span><strong>Public Inquiry</strong><small>Multi-guard auth &amp; submission</small></div>
+          <div class="pipe-step"><span class="mono">MOD 3A</span><strong>MCMC Triage</strong><small>Approval &amp; bulk agency dispatch</small></div>
+          <div class="pipe-step"><span class="mono">MOD 3B</span><strong>Jurisdiction</strong><small>Agency accept or reassign flow</small></div>
+          <div class="pipe-step"><span class="mono">MOD 4</span><strong>Tracking &amp; BI</strong><small>Live timeline, Excel &amp; PDF reports</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>Three-portal authentication &amp; inquiry triage</h3>
+            <p>MySebenarnya separates access across three dedicated Laravel authentication guards: public users submit inquiries with supporting attachments and verify accounts via signed emails; MCMC administrators review submissions, register partner agencies, and dispatch single or bulk inquiry assignments.</p>
+          </div>
+          <div>
+            <h3>Agency jurisdiction review &amp; stakeholder notifications</h3>
+            <p>Assigned agencies evaluate whether an inquiry falls within their authority—either accepting it into active progress or rejecting jurisdiction with mandatory reasoning and an alternative agency recommendation. Transactional updates trigger automated database and email notifications to MCMC staff and public submitters.</p>
+          </div>
+          <div>
+            <h3>AJAX analytics &amp; executive exports</h3>
+            <p>An interactive reporting dashboard aggregates assignment metrics across agencies, date ranges, and statuses using AJAX-updated Chart.js visualizations, paired with formatted Maatwebsite Excel spreadsheets and DomPDF executive summaries.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#video-case" data-case-target="video-case">← Previous: AI Video Detection</a>
+          <a class="case-switch" href="#petakom-case" data-case-target="petakom-case">Next: MyPetakom →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="petakom-case" aria-labelledby="petakom-title" data-case-index="2">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 03 · Full-Stack Campus Society System</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="petakom-title">MyPetakom<span>.</span></h2>
+        <p class="case-lead">End-to-end membership verification, QR + geolocation attendance, and co-curricular merit management for UMPSA’s Computing Society.</p>
+
+        <dl class="case-specs mono">
+          <div><dt>User Portals</dt><dd>Student · Coordinator · Advisor</dd></div>
+          <div><dt>Attendance Engine</dt><dd>PHPQRCode · HTML5-QRCode · GPS</dd></div>
+          <div><dt>Merit Matrix</dt><dd>5 Event Levels × 3 Role Tiers</dd></div>
+          <div><dt>Core Stack</dt><dd>PHP 8 · MySQL (PDO) · Chart.js</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="MyPetakom core modules">
+          <div class="pipe-step"><span class="mono">01</span><strong>Membership</strong><small>Matric card upload &amp; Coordinator review</small></div>
+          <div class="pipe-step"><span class="mono">02</span><strong>Events &amp; QR</strong><small>Advisor scheduling, committees &amp; QR slots</small></div>
+          <div class="pipe-step"><span class="mono">03</span><strong>GPS Check-In</strong><small>Live browser QR scan &amp; coordinate capture</small></div>
+          <div class="pipe-step"><span class="mono">04</span><strong>Merit Points</strong><small>Drafts, advisor approval &amp; point registry</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>Role-segregated campus operations</h3>
+            <p>MyPetakom coordinates three distinct campus roles: Students apply for PETAKOM membership by uploading their UMPSA matric card; Coordinators provision accounts, audit membership evidence, and monitor participation rates via Chart.js analytics; Event Advisors create programmes and assign student committees (Chairperson, Secretary, Treasurer, and operational teams).</p>
+          </div>
+          <div>
+            <h3>QR code generation &amp; geolocation attendance</h3>
+            <p>When an Event Advisor schedules an event slot, the backend generates a downloadable JSON-encoded QR image via PHPQRCode. During the event, students scan the code directly in the browser using HTML5-QRCode while capturing HTML5 Geolocation coordinates to log verified check-ins.</p>
+          </div>
+          <div>
+            <h3>Draft-enabled merit point claims</h3>
+            <p>Students can save merit claims as editable drafts or submit supporting certificates for Event Advisor review. Approved claims automatically compute official co-curricular points across five event tiers (International down to UMPSA) and three participation roles.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#sebenarnya-case" data-case-target="sebenarnya-case">← Previous: MySebenarnya</a>
+          <a class="case-switch" href="#academic-case" data-case-target="academic-case">Next: Student Academic System →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="academic-case" aria-labelledby="academic-title" data-case-index="3">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 04 · Mobile Application</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="academic-title">Student Academic System<span>.</span></h2>
+        <p class="case-lead">One unified Flutter application serving students, lecturers, and academic treasury staff.</p>
+
+        <dl class="case-specs mono">
+          <div><dt>Platform</dt><dd>Cross-Platform Mobile</dd></div>
+          <div><dt>User Roles</dt><dd>Student · Lecturer · Treasury</dd></div>
+          <div><dt>Frontend</dt><dd>Flutter &amp; Dart</dd></div>
+          <div><dt>Backend</dt><dd>Supabase Auth &amp; Database</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="Role architecture">
+          <div class="pipe-step"><span class="mono">ROLE 1</span><strong>Students</strong><small>Subjects, timetable &amp; fees</small></div>
+          <div class="pipe-step"><span class="mono">ROLE 2</span><strong>Lecturers</strong><small>Live attendance sessions</small></div>
+          <div class="pipe-step"><span class="mono">ROLE 3</span><strong>Treasury Staff</strong><small>Fee &amp; payment verification</small></div>
+          <div class="pipe-step"><span class="mono">CORE</span><strong>Supabase</strong><small>Unified records &amp; RBAC</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>Unified student workflow</h3>
+            <p>Rather than splitting campus administration across disconnected portals, students use a single mobile interface to register for subjects, check their weekly class timetable, check in for attendance, and review tuition fee balances.</p>
+          </div>
+          <div>
+            <h3>Role-specific operational dashboards</h3>
+            <p>Behind the sign-in flow, role-aware navigation surfaces tailored operational tools: lecturers manage active attendance sessions, while treasury staff inspect student fee ledgers and verify payment submissions in real time through Dart and Supabase.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#petakom-case" data-case-target="petakom-case">← Previous: MyPetakom</a>
+          <a class="case-switch" href="#booking-case" data-case-target="booking-case">Next: e-Janji Temu →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="booking-case" aria-labelledby="booking-title" data-case-index="4">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 05 · Web Prototype</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="booking-title">e-Janji Temu<span>.</span></h2>
+        <p class="case-lead">A localized Malay-language appointment scheduling flow tailored for a bespoke tailoring shop.</p>
+
+        <dl class="case-specs mono">
+          <div><dt>Domain</dt><dd>Tailoring Appointments</dd></div>
+          <div><dt>Localization</dt><dd>Bahasa Melayu Interface</dd></div>
+          <div><dt>Service Stages</dt><dd>Ukuran · Fitting · Koleksi</dd></div>
+          <div><dt>Implementation</dt><dd>Semantic HTML5 &amp; Shared CSS</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="Booking user journey">
+          <div class="pipe-step"><span class="mono">01</span><strong>Account Access</strong><small>Registration &amp; sign-in</small></div>
+          <div class="pipe-step"><span class="mono">02</span><strong>Service Stage</strong><small>Measure, fitting or pickup</small></div>
+          <div class="pipe-step"><span class="mono">03</span><strong>Slot Selection</strong><small>Date &amp; time scheduling</small></div>
+          <div class="pipe-step"><span class="mono">04</span><strong>Manage Visits</strong><small>Appointment list &amp; edits</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>End-to-end customer booking flow</h3>
+            <p>A customer selects the tailoring visit type—initial body measurements, garment fitting, or completed garment collection—then schedules an available date and time. Dedicated views cover customer registration, sign-in, active appointment lists, and booking modifications.</p>
+          </div>
+          <div>
+            <h3>Focused UI prototyping scope</h3>
+            <p>Built with linked semantic HTML views and a shared modular stylesheet using realistic sample records to validate navigation clarity and Bahasa Melayu microcopy, keeping database persistence intentionally outside the prototype’s scope.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#academic-case" data-case-target="academic-case">← Previous: Student Academic System</a>
+          <a class="case-switch" href="#video-case" data-case-target="video-case">Next: AI Video Detection →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-rule">
+    <div class="shell footer-inner">
+      <div class="footer-brand-group">
+        <a class="brand" href="#top">
+          <img src="assets/mark.svg" alt="" width="24" height="24">
+          <span class="brand-text">Khairul Hakim<span class="brand-dot">.</span></span>
+        </a>
+        <span class="footer-copy">Muhamad Khairul Hakim bin Khairudin · Software Engineering, UMPSA</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="#work">Work</a>
+        <a href="#about">Profile</a>
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="case-dialog" aria-label="Project case study"></dialog>
+</body>
+</html>
