@@ -627,11 +627,11 @@ h2 span,
   display: block;
 }
 
-#sculpture[data-mode="mesh"] {
+#sculpture[data-mode="neural"] {
   cursor: grab;
 }
 
-#sculpture[data-mode="mesh"]:active {
+#sculpture[data-mode="neural"]:active {
   cursor: grabbing;
 }
 
