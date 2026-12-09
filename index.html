@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d0c" id="theme-color-meta">
-  <meta name="description" content="Khairul Hakim — Software Engineering portfolio featuring an AI video detection forensic platform, MySebenarnya Laravel system, MyPetakom campus QR & merit portal, a Flutter campus app, and web prototypes.">
+  <meta name="description" content="Khairul Hakim — Software Engineering portfolio featuring an AI video detection forensic platform, MySebenarnya and RestoStock Laravel 12 systems, MyPetakom campus QR portal, a Flutter campus app, and web prototypes.">
   <title>Khairul Hakim — Software Engineer</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +76,8 @@
     <!-- HERO -->
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow-pill mono">
+        <div class="eyebrow-pill eyebrow-with-avatar mono">
+          <img class="hero-avatar" src="assets/Blazer.jpg" alt="Khairul Hakim" width="28" height="28">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Software Engineering · UMPSA · Malaysia</span>
         </div>
@@ -162,8 +163,8 @@
             <h2 id="work-title">Built with clear architecture<span>.</span></h2>
           </div>
           <div class="filters mono" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All <span>05</span></button>
-            <button type="button" data-filter="web" aria-pressed="false">Web &amp; AI <span>04</span></button>
+            <button type="button" data-filter="all" aria-pressed="true">All <span>06</span></button>
+            <button type="button" data-filter="web" aria-pressed="false">Web &amp; AI <span>05</span></button>
             <button type="button" data-filter="mobile" aria-pressed="false">Mobile <span>01</span></button>
           </div>
         </div>
@@ -339,11 +340,101 @@
             </div>
           </article>
 
-          <!-- PROJECT 03: MYPETAKOM -->
+          <!-- PROJECT 03: RESTOSTOCK -->
+          <article class="project project-featured" data-category="web" data-reveal>
+            <a class="poster restostock" href="#restostock-case" aria-label="Open RestoStock restaurant batch ledger and inventory case study">
+              <div class="poster-chrome">
+                <span class="poster-meta mono">03 / BATCH LEDGER &amp; SQA SYSTEM</span>
+                <span class="status-chip chip-emerald mono">FEFO · PHPUNIT QA</span>
+              </div>
+
+              <div class="resto-stage" aria-hidden="true">
+                <div class="resto-main-panel">
+                  <div class="resto-top-pills mono">
+                    <span class="is-admin">Administrator</span>
+                    <span>Kitchen Staff</span>
+                    <span class="is-myr">MYR · KL TIME</span>
+                  </div>
+                  <div class="resto-ledger-box">
+                    <div class="resto-ledger-head mono">
+                      <span>RECIPE CONSUMPTION</span>
+                      <span class="fefo-tag">FEFO LEDGER</span>
+                    </div>
+                    <strong>Earliest-Expiry Batch Deduction</strong>
+                    <div class="resto-flow mono">
+                      <span class="rf-ok">PO Delivery</span>
+                      <i>→</i>
+                      <span class="rf-active">Batch #B-104</span>
+                      <i>→</i>
+                      <span>Sales / Waste</span>
+                    </div>
+                  </div>
+                  <div class="resto-guarantees mono">
+                    <span class="rg-lock">✓ UUID Idempotent</span>
+                    <span>↺ Shortage Rollback</span>
+                  </div>
+                </div>
+
+                <div class="resto-side-panel mono">
+                  <small>QUALITY &amp; EXPORTS</small>
+                  <strong>4 Modules</strong>
+                  <div class="resto-checks">
+                    <span><i>✓</i> Feature &amp; Unit Suite</span>
+                    <span><i>✓</i> Row-Level Locks</span>
+                    <span><i>✓</i> Reversible Waste</span>
+                  </div>
+                  <div class="resto-exports">
+                    <span>PDF</span>
+                    <span>CSV</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-bottom-bar mono">
+                <span>LARAVEL 12 · SQLITE / MARIADB · PHPUNIT</span>
+                <span>SQA ENGINEERED</span>
+              </div>
+            </a>
+
+            <div class="project-content">
+              <div class="project-meta-row mono">
+                <span class="project-index">03</span>
+                <span class="meta-sep">/</span>
+                <span>Full-Stack Inventory &amp; SQA Application · Laravel 12</span>
+              </div>
+
+              <h3><a href="#restostock-case">RestoStock — Batch-Ledger Restaurant Inventory</a></h3>
+
+              <p class="project-summary">
+                A Laravel 12 restaurant inventory and procurement system where supplier deliveries, stock adjustments, recipe sales consumption, and expiry waste reconcile through a unified Malaysian Ringgit (MYR) batch ledger.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Engineered <strong>First-Expired, First-Out (FEFO)</strong> recipe stock deduction inside atomic database transactions—automatically rolling back multi-dish sales on any ingredient shortage.</li>
+                <li>Enforced data integrity with <strong>UUID submission idempotency tokens</strong>, pessimistic row locking, role-gated Admin/Staff actions, and automated <strong>PHPUnit</strong> feature and unit test suites.</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Laravel 12</span>
+                  <span>PHP 8.2</span>
+                  <span>FEFO Batch Ledger</span>
+                  <span>PHPUnit &amp; SQA</span>
+                  <span>PDF &amp; CSV</span>
+                </div>
+                <a class="case-link" href="#restostock-case">
+                  <span>Read case study</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m0 0H5.5M12 4v6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: MYPETAKOM -->
           <article class="project project-featured" data-category="web" data-reveal>
             <a class="poster petakom" href="#petakom-case" aria-label="Open MyPetakom society and QR merit platform case study">
               <div class="poster-chrome">
-                <span class="poster-meta mono">03 / SOCIETY, QR &amp; MERIT PORTAL</span>
+                <span class="poster-meta mono">04 / SOCIETY, QR &amp; MERIT PORTAL</span>
                 <span class="status-chip chip-indigo mono">QR + GPS CHECK-IN</span>
               </div>
 
@@ -389,7 +480,7 @@
 
             <div class="project-content">
               <div class="project-meta-row mono">
-                <span class="project-index">03</span>
+                <span class="project-index">04</span>
                 <span class="meta-sep">/</span>
                 <span>Full-Stack Campus Platform · PHP &amp; MySQL</span>
               </div>
@@ -421,11 +512,11 @@
             </div>
           </article>
 
-          <!-- PROJECT 04: SAMS MOBILE -->
+          <!-- PROJECT 05: SAMS MOBILE -->
           <article class="project" data-category="mobile" data-reveal>
             <a class="poster academic" href="#academic-case" aria-label="Open Student Academic Management System case study">
               <div class="poster-chrome">
-                <span class="poster-meta mono">04 / MULTI-ROLE MOBILE</span>
+                <span class="poster-meta mono">05 / MULTI-ROLE MOBILE</span>
                 <span class="status-chip mono">3 ROLES · RBAC</span>
               </div>
 
@@ -475,7 +566,7 @@
 
             <div class="project-content">
               <div class="project-meta-row mono">
-                <span class="project-index">04</span>
+                <span class="project-index">05</span>
                 <span class="meta-sep">/</span>
                 <span>Cross-Platform Mobile Application</span>
               </div>
@@ -501,11 +592,11 @@
             </div>
           </article>
 
-          <!-- PROJECT 05: E-JANJI TEMU -->
+          <!-- PROJECT 06: E-JANJI TEMU -->
           <article class="project" data-category="web" data-reveal>
             <a class="poster appointment" href="#booking-case" aria-label="Open e-Janji Temu project details">
               <div class="poster-chrome">
-                <span class="poster-meta mono">05 / SERVICE BOOKING UI</span>
+                <span class="poster-meta mono">06 / SERVICE BOOKING UI</span>
                 <span class="status-chip mono">BAHASA MELAYU</span>
               </div>
 
@@ -544,7 +635,7 @@
 
             <div class="project-content">
               <div class="project-meta-row mono">
-                <span class="project-index">05</span>
+                <span class="project-index">06</span>
                 <span class="meta-sep">/</span>
                 <span>Localized Web Prototype</span>
               </div>
@@ -649,10 +740,20 @@
       <div class="shell profile-grid">
         <section id="about" aria-labelledby="about-title" data-reveal>
           <p class="eyebrow mono">Background &amp; Education</p>
-          <h2 id="about-title">Khairul Hakim<span>.</span></h2>
-          <p class="profile-lead">
-            My full name is <strong>Muhamad Khairul Hakim bin Khairudin</strong>. I specialize in Software Engineering under the Computer Science programme at <strong>Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</strong>.
-          </p>
+
+          <div class="about-identity">
+            <figure class="portrait-frame">
+              <img src="assets/Blazer.jpg" alt="Portrait of Muhamad Khairul Hakim bin Khairudin" width="296" height="368" loading="lazy">
+            </figure>
+            <div class="about-heading-copy">
+              <h2 id="about-title">Khairul Hakim<span>.</span></h2>
+              <p class="portrait-caption mono">Software Engineering · UMPSA</p>
+              <p class="profile-lead">
+                My full name is <strong>Muhamad Khairul Hakim bin Khairudin</strong>. I specialize in Software Engineering under the Computer Science programme at <strong>Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</strong>.
+              </p>
+            </div>
+          </div>
+
           <p>
             I focus on turning complex technical requirements into dependable software interfaces. For my final year project, I bridged deep-learning research and web engineering by integrating a fine-tuned Vision Transformer model into an investigation application where reviewers inspect confidence scores and generate formal PDF reports.
           </p>
@@ -714,8 +815,9 @@
               <div class="tool-chips">
                 <span>Python</span>
                 <span>Vision Transformer (ViT)</span>
-                <span>MySQL &amp; Eloquent</span>
+                <span>MySQL &amp; SQLite</span>
                 <span>Supabase</span>
+                <span>PHPUnit &amp; SQA</span>
                 <span>Chart.js · DomPDF · Excel</span>
               </div>
             </div>
@@ -841,15 +943,61 @@
 
         <div class="case-nav mono">
           <a class="case-switch" href="#video-case" data-case-target="video-case">← Previous: AI Video Detection</a>
+          <a class="case-switch" href="#restostock-case" data-case-target="restostock-case">Next: RestoStock →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="restostock-case" aria-labelledby="restostock-title" data-case-index="2">
+      <div class="case-body">
+        <div class="case-topbar">
+          <p class="eyebrow mono">Case Study 03 · Batch-Ledger Inventory &amp; SQA System</p>
+          <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
+        </div>
+
+        <h2 id="restostock-title">RestoStock<span>.</span></h2>
+        <p class="case-lead">A Laravel 12 restaurant inventory platform uniting procurement, FEFO recipe deductions, and waste reconciliation on one batch ledger.</p>
+
+        <dl class="case-specs mono">
+          <div><dt>Stock Policy</dt><dd>FEFO Batch Ledger (MYR)</dd></div>
+          <div><dt>Integrity &amp; QA</dt><dd>UUID Idempotency · PHPUnit</dd></div>
+          <div><dt>User Roles</dt><dd>Administrator · Active Staff</dd></div>
+          <div><dt>Core Stack</dt><dd>Laravel 12 · SQLite / MariaDB</dd></div>
+        </dl>
+
+        <div class="case-pipeline" aria-label="RestoStock operational modules">
+          <div class="pipe-step"><span class="mono">MOD 1–2</span><strong>Procurement</strong><small>PO deliveries create expiry batches</small></div>
+          <div class="pipe-step"><span class="mono">MOD 3</span><strong>FEFO Sales</strong><small>Recipes deduct earliest expiry first</small></div>
+          <div class="pipe-step"><span class="mono">MOD 4</span><strong>Expiry &amp; Waste</strong><small>Reversible waste &amp; cost reconciliation</small></div>
+          <div class="pipe-step"><span class="mono">SQA</span><strong>Audit &amp; Tests</strong><small>PDF/CSV reports &amp; feature test suite</small></div>
+        </div>
+
+        <div class="case-sections">
+          <div>
+            <h3>Unified batch ledger &amp; FEFO consumption</h3>
+            <p>Supplier purchase order deliveries, manual stock adjustments, daily menu sales, and expired batch disposals all reconcile against a shared batch ledger priced in Malaysian Ringgit (MYR) under Kuala Lumpur business dates. Recording dish sales automatically consumes ingredient stock from the earliest usable expiry batch first (FEFO) and atomically rolls back the entire sales list if any dish encounters a shortage.</p>
+          </div>
+          <div>
+            <h3>Concurrency safety &amp; role enforcement</h3>
+            <p>Mutations run inside retried database transactions guarded by UUID submission tokens to prevent duplicate writes and pessimistic row locks on critical records. Server-side authorization restricts procurement, recipe management, user administration, and financial reports to Administrators while allowing active Staff to log sales, waste, and adjustments.</p>
+          </div>
+          <div>
+            <h3>Software quality assurance &amp; reporting</h3>
+            <p>Validated through automated PHPUnit feature and unit test suites running against isolated in-memory SQLite or disposable MariaDB test databases, paired with print-formatted PDF management reports and CSV stock movement exports.</p>
+          </div>
+        </div>
+
+        <div class="case-nav mono">
+          <a class="case-switch" href="#sebenarnya-case" data-case-target="sebenarnya-case">← Previous: MySebenarnya</a>
           <a class="case-switch" href="#petakom-case" data-case-target="petakom-case">Next: MyPetakom →</a>
         </div>
       </div>
     </section>
 
-    <section class="case-sheet" id="petakom-case" aria-labelledby="petakom-title" data-case-index="2">
+    <section class="case-sheet" id="petakom-case" aria-labelledby="petakom-title" data-case-index="3">
       <div class="case-body">
         <div class="case-topbar">
-          <p class="eyebrow mono">Case Study 03 · Full-Stack Campus Society System</p>
+          <p class="eyebrow mono">Case Study 04 · Full-Stack Campus Society System</p>
           <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
         </div>
 
@@ -886,16 +1034,16 @@
         </div>
 
         <div class="case-nav mono">
-          <a class="case-switch" href="#sebenarnya-case" data-case-target="sebenarnya-case">← Previous: MySebenarnya</a>
+          <a class="case-switch" href="#restostock-case" data-case-target="restostock-case">← Previous: RestoStock</a>
           <a class="case-switch" href="#academic-case" data-case-target="academic-case">Next: Student Academic System →</a>
         </div>
       </div>
     </section>
 
-    <section class="case-sheet" id="academic-case" aria-labelledby="academic-title" data-case-index="3">
+    <section class="case-sheet" id="academic-case" aria-labelledby="academic-title" data-case-index="4">
       <div class="case-body">
         <div class="case-topbar">
-          <p class="eyebrow mono">Case Study 04 · Mobile Application</p>
+          <p class="eyebrow mono">Case Study 05 · Mobile Application</p>
           <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
         </div>
 
@@ -934,10 +1082,10 @@
       </div>
     </section>
 
-    <section class="case-sheet" id="booking-case" aria-labelledby="booking-title" data-case-index="4">
+    <section class="case-sheet" id="booking-case" aria-labelledby="booking-title" data-case-index="5">
       <div class="case-body">
         <div class="case-topbar">
-          <p class="eyebrow mono">Case Study 05 · Web Prototype</p>
+          <p class="eyebrow mono">Case Study 06 · Web Prototype</p>
           <a class="close-case mono" href="#work">Close <span aria-hidden="true">✕</span></a>
         </div>
 
