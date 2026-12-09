@@ -1,5 +1,8 @@
 node_modules/
 .vercel/
 .vscode/
+.env
+.env.*
+*.log
 .DS_Store
 Thumbs.db
