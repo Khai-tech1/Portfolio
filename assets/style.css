@@ -453,6 +453,50 @@ h2 span,
   transform: translateY(-1px);
 }
 
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.contact-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-secondary.is-copied {
+  color: var(--emerald);
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.btn-header {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  border-radius: 9px;
+}
+
+.btn-header svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Smooth color swap when toggling the theme */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+  }
+}
+
 .hero-metrics {
   margin-top: 34px;
   padding-top: 24px;
@@ -2393,6 +2437,38 @@ h2 {
   gap: 12px;
 }
 
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+  word-break: break-all;
+}
+
+.contact-email:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.contact-email svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* FOOTER */
 .site-footer {
   padding-block: 26px;
@@ -2640,12 +2716,14 @@ dialog .case-body {
   .study {
     animation: fadeRise 0.65s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .js-ready [data-reveal] {
-    opacity: 0;
-    transform: translateY(14px);
+  [data-reveal] {
     transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .js-ready [data-reveal].is-visible {
+  .js-reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .js-reveal-ready [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
@@ -2738,6 +2816,16 @@ dialog .case-body {
 @media (max-width: 600px) {
   .local-time {
     display: none;
+  }
+
+  .btn-header span {
+    display: none;
+  }
+
+  .btn-header {
+    width: 36px;
+    height: 36px;
+    padding: 0;
   }
 
   .brand-tag {
@@ -2846,6 +2934,10 @@ dialog .case-body {
   .pillar-card,
   .education-card,
   .tool-group,
+  .contact-email {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
   .contact-card {
     box-shadow: none !important;
     border: 1px solid #cccccc !important;

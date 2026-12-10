@@ -36,14 +36,32 @@
   };
   syncThemeButton();
 
+  const applyTheme = theme => {
+    root.classList.add('theme-transition');
+    root.dataset.theme = theme;
+    syncThemeButton();
+    window.setTimeout(() => root.classList.remove('theme-transition'), 320);
+  };
+
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
       try {
         localStorage.setItem('kh-portfolio-theme', next);
       } catch (_) {}
-      syncThemeButton();
+      applyTheme(next);
+    });
+  }
+
+  // Follow the OS theme until the visitor picks one explicitly.
+  const systemLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (systemLight && systemLight.addEventListener) {
+    systemLight.addEventListener('change', e => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('kh-portfolio-theme');
+      } catch (_) {}
+      if (saved !== 'light' && saved !== 'dark') applyTheme(e.matches ? 'light' : 'dark');
     });
   }
 
@@ -103,9 +121,37 @@
     for (const sec of sectionMap.keys()) navObserver.observe(sec);
   }
 
-  // 5. Scroll Reveal Animations
-  const revealItems = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
+  // 5. Scroll Reveal Animations (safe inside editor Simple Browser iframes & cached states)
+  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+  const inEmbeddedFrame = (() => {
+    try {
+      return window.self !== window.top;
+    } catch (_) {
+      return true;
+    }
+  })();
+
+  if (!inEmbeddedFrame && 'IntersectionObserver' in window && revealItems.length > 0) {
+    const revealVisibleNow = () => {
+      const cutoff = (window.innerHeight || 800) + 60;
+      let remaining = 0;
+      for (const el of revealItems) {
+        if (el.classList.contains('is-visible')) continue;
+        if (el.getBoundingClientRect().top <= cutoff) {
+          el.classList.add('is-visible');
+        } else {
+          remaining++;
+        }
+      }
+      if (remaining === 0) {
+        window.removeEventListener('scroll', revealVisibleNow);
+        window.removeEventListener('resize', revealVisibleNow);
+      }
+    };
+
+    revealVisibleNow();
+    root.classList.add('js-reveal-ready');
+
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
@@ -115,9 +161,14 @@
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
     );
-    for (const el of revealItems) revealObserver.observe(el);
+    for (const el of revealItems) {
+      if (!el.classList.contains('is-visible')) revealObserver.observe(el);
+    }
+
+    window.addEventListener('scroll', revealVisibleNow, { passive: true });
+    window.addEventListener('resize', revealVisibleNow, { passive: true });
   } else {
     for (const el of revealItems) el.classList.add('is-visible');
   }
@@ -154,6 +205,40 @@
   const printBtn = document.querySelector('#print-summary');
   if (printBtn) {
     printBtn.addEventListener('click', () => window.print());
+  }
+
+  // 7b. Copy Email Address
+  const copyBtn = document.querySelector('#copy-email');
+  if (copyBtn) {
+    const label = copyBtn.querySelector('.copy-label');
+    const email = copyBtn.dataset.email;
+    let resetTimer;
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {}
+        field.remove();
+      }
+      if (label) label.textContent = ok ? 'Copied!' : email;
+      copyBtn.classList.toggle('is-copied', ok);
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        if (label) label.textContent = 'Copy Email';
+        copyBtn.classList.remove('is-copied');
+      }, 2200);
+    });
   }
 
   // 8. Executive Case Study Dialog (with in-modal Previous / Next navigation)

@@ -8,23 +8,23 @@
   <title>Khairul Hakim — Software Engineer</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/utilities.css">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/utilities.css?v=20261210">
+  <link rel="stylesheet" href="assets/style.css?v=20261210">
   <script>
     (() => {
-      document.documentElement.classList.add('js-ready');
       try {
-        const saved = localStorage.getItem('kh-portfolio-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.dataset.theme = saved;
-          const meta = document.getElementById('theme-color-meta');
-          if (meta) meta.content = saved === 'light' ? '#f6f6f1' : '#0b0d0c';
+        let theme = localStorage.getItem('kh-portfolio-theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
+        document.documentElement.dataset.theme = theme;
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.content = theme === 'light' ? '#f6f6f1' : '#0b0d0c';
       } catch (_) {}
     })();
   </script>
-  <script src="assets/sculpture.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/sculpture.js?v=20261210" defer></script>
+  <script src="assets/site.js?v=20261210" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
         <a href="#capabilities" data-nav-link>Engineering</a>
         <a href="#about" data-nav-link>Profile</a>
         <a href="#toolkit" data-nav-link>Toolkit</a>
-        <a href="#contact" data-nav-link>Summary</a>
+        <a href="#contact" data-nav-link>Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -52,6 +52,11 @@
           <span class="time-divider">/</span>
           <time id="clock" aria-label="Malaysia local time">MYT</time>
         </span>
+
+        <a class="btn btn-primary btn-header" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khaihakimtech@gmail.com&amp;su=Opportunity%20for%20Khairul%20Hakim&amp;body=Hi%20Khairul%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer" title="Compose email in Gmail to khaihakimtech@gmail.com">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
+          <span>Email Me</span>
+        </a>
 
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light theme" title="Toggle color theme">
           <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true">
@@ -96,7 +101,11 @@
             <span>Explore Selected Work</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4"/></svg>
           </a>
-          <a class="btn btn-secondary" href="#video-case">
+          <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khaihakimtech@gmail.com&amp;su=Opportunity%20for%20Khairul%20Hakim&amp;body=Hi%20Khairul%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
+            <span>Email Me</span>
+          </a>
+          <a class="btn btn-ghost" href="#video-case">
             <span>Flagship Case Study</span>
           </a>
         </div>
@@ -833,19 +842,27 @@
           <div class="contact-copy">
             <p class="eyebrow mono">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Software Engineering Portfolio · Malaysia (UTC+8)</span>
+              <span>Open to graduate &amp; internship roles · Malaysia (UTC+8)</span>
             </p>
-            <h2 id="contact-title">Ready to build reliable software<span>.</span></h2>
+            <h2 id="contact-title">Let’s build reliable software together<span>.</span></h2>
             <p>
-              Focused on full-stack web engineering, cross-platform Flutter applications, and applied AI integration. Review the full technical case studies above or save a clean print-formatted portfolio summary.
+              Focused on full-stack web engineering, cross-platform Flutter applications, and applied AI integration. Send a message and I’ll reply within one working day.
             </p>
+            <a class="contact-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khaihakimtech@gmail.com&amp;su=Opportunity%20for%20Khairul%20Hakim&amp;body=Hi%20Khairul%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
+              <span>khaihakimtech@gmail.com</span>
+            </a>
           </div>
 
           <div class="contact-actions">
-            <a class="btn btn-primary" href="#video-case">
-              <span>Review Flagship FYP</span>
+            <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khaihakimtech@gmail.com&amp;su=Opportunity%20for%20Khairul%20Hakim&amp;body=Hi%20Khairul%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer">
+              <span>Email Me</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4"/></svg>
             </a>
+            <button id="copy-email" class="btn btn-secondary" type="button" data-email="khaihakimtech@gmail.com">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2.5M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/></svg>
+              <span class="copy-label">Copy Email</span>
+            </button>
             <button id="print-summary" class="btn btn-secondary" type="button">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 5.5V2.5h7v3M4.5 12H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1.5m-7-2h7v3.5h-7V10Z"/></svg>
               <span>Print / Save PDF Dossier</span>
@@ -1135,6 +1152,7 @@
         <span class="footer-copy">Muhamad Khairul Hakim bin Khairudin · Software Engineering, UMPSA</span>
       </div>
       <div class="footer-links mono">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khaihakimtech@gmail.com&amp;su=Opportunity%20for%20Khairul%20Hakim&amp;body=Hi%20Khairul%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer">khaihakimtech@gmail.com</a>
         <a href="#work">Work</a>
         <a href="#about">Profile</a>
         <a href="#top" class="back-top">Back to top ↑</a>
